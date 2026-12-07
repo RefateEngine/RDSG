@@ -1,0 +1,64 @@
+<style>
+.rdsg{max-width:860px;margin:0 auto;line-height:1.8;color:#24292f;font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.rdsg h1{font-size:1.9em;margin:0 0 .6em;padding-bottom:.3em;border-bottom:1px solid #d0d7de}
+.rdsg h2{font-size:1.5em;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid #d0d7de}
+.rdsg h3{font-size:1.2em;margin:1.6em 0 .4em}
+.rdsg h1,.rdsg h2,.rdsg h3{scroll-margin-top:80px}
+.rdsg p{margin:.6em 0}
+.rdsg ul{margin:.4em 0 .8em;padding-left:1.6em;list-style:disc}
+.rdsg li{margin:.2em 0}
+.rdsg code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#eff1f3;padding:.1em .35em;border-radius:4px}
+.rdsg pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;line-height:1.5;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:12px 16px;overflow-x:auto;margin:.8em 0}
+.rdsg pre code{background:none;padding:0;font-size:1em}
+.rdsg a{color:#0969da;text-decoration:underline}
+.rdsg .rdsg-note{margin:1em 0;padding:.6em 1em;border-left:4px solid #0969da;background:#f0f6ff;border-radius:0 6px 6px 0}
+.rdsg .rdsg-note p{margin:0}
+.rdsg .rdsg-note .rdsg-note-title{font-weight:bold;color:#0969da;margin-bottom:.2em}
+</style>
+<div class="rdsg">
+<h1 id="rdsg">Refate Datapack Style Guide (Beta)</h1>
+<div class="rdsg-note"><p class="rdsg-note-title">Note</p><p>この記事は作成段階であり、今後大幅に変更される可能性があります。<br>
+一部の古いRefateEngineライブラリはこのスタイルガイドを遵守していませんが、順次対応予定です</p></div>
+<p>更新日:2026/12/7</p>
+<h2 id="about">RDSGとは</h2>
+<p>マインクラフトデータパックには他のプログラミング言語と比較して、不足している機能が多く、大規模プロジェクトにおいて可読性や保守性を高く保つためにはユーザー自身が決まりを作ってコーディングする必要があります。</p>
+<p>Refate Datapack Style Guideでは実際にRefateのプロジェクトで使用するルールをまとめており、ほかのデータパックプロジェクトにおいても参照していただけます。</p>
+<h2 id="toc">目次</h2>
+<ul><li><a href="#sc-score">SC-Score</a></li><li><a href="#nc-naming-case">NC-Naming Case</a></li></ul>
+<h2 id="sc-score">SC-Score</h2>
+<p>データパック内で使用するscoreboardについて以下のように指定する</p>
+<p>また、スコアホルダー名はRDSG内で変数または定数と呼称する</p>
+<h3 id="sc-1">SC-1</h3>
+<ul><li>グローバル変数・グローバル定数はすべて<code>#</code>から始める(ただし<code>#_</code>では始めない)</li><li>ローカル変数・ローカル定数はすべて<code>#_</code>から始める</li></ul>
+<h3 id="sc-2">SC-2</h3>
+<ul><li>スコアホルダー名の先頭には、その変数を使う処理がわかる接頭部を付ける</li><li>接頭部は <code>.</code> で区切り、任意の数だけ続けることができる</li><li>接頭部の中は snake_case を使用する</li><li>最後の <code>.</code> より後ろを変数名とする</li><li>接頭部が3つ以上等、長すぎると感じる場合、一部をオブジェクト名に移動することを検討する(<a href="#sc-6">SC-6</a>)</li></ul>
+<h3 id="sc-3">SC-3</h3>
+<ul><li>変数名はすべてlowerCamelCase(<a href="#nc-1-lowercamelcase">NC-1</a>)を使用する</li><li>定数名はすべてUPPER_SNAKE_CASE(<a href="#nc-2-upper_snake_case">NC-2</a>)を使用する</li><li>数値の定数は値そのものを名前にしてよい</li></ul>
+<h3 id="sc-4">SC-4</h3>
+<ul><li>ローカル変数、ローカル定数は原則resetしない</li><li>ローカル変数、ローカル定数は以前の値が残っていることを前提に読まず、関数の冒頭で初期値の代入を行う</li><li>resetはアンインストールなど一回きりの処理に限って行う</li><li>関数で使用するローカル変数、ローカル定数は、その関数の冒頭にコメントでまとめて列挙する</li></ul>
+<pre><code># local: #_calc_avg.total #_calc_avg.INDEX_COUNT
+scoreboard players set #_calc_avg.total tmp 0
+scoreboard players set #_calc_avg.INDEX_COUNT tmp 4</code></pre>
+<div class="rdsg-note"><p class="rdsg-note-title">Note</p><p>ほかにスコアを持たないスコアホルダーをresetすると、スコアボードの表示状態に関係なく、全プレイヤーにパケットが送信されます。<br>
+一方、表示されていないオブジェクトへの値の代入ではパケットは送信されません。</p></div>
+<h3 id="sc-5">SC-5</h3>
+<ul><li>小数を扱う変数・定数は、倍率を 10 の累乗で表し、変数名の直前の接頭部に <code>e&lt;指数&gt;</code> として付ける<br>（例：<code>#math.e3.PI = 3142</code>）</li><li><code>e&lt;指数&gt;</code> は倍率を示すために予約し、ほかの目的の接頭部には使わない</li></ul>
+<pre><code>#global.difficulty
+#math.1
+#math.e3.PI
+#_calc_avg.total
+#_calc_avg.INDEX_COUNT
+#_re_util.lib.inventory_sort.playerSlotNumber</code></pre>
+<h3 id="sc-6">SC-6</h3>
+<ul><li>オブジェクト名は <code>&lt;機能名&gt;</code> の形にし、必要に応じて <code>.</code> で区切って続ける</li><li>オブジェクト名の各部分は snake_case（<a href="#nc-3-snake_case">NC-3</a>）を使用する</li><li><code>tmp</code> はローカル変数・ローカル定数専用とし、ほかの値を置かない</li><li><code>const</code> はグローバル定数専用とし、load時に値を代入したあとは書き換えない</li><li>グローバル変数は、用途ごとのオブジェクトに置く</li><li><a href="#sc-2">SC-2</a> に従って接頭部の一部を移した場合、移した部分をオブジェクト名に含める</li><li>オブジェクトはすべてload時に作成する</li></ul>
+<h3 id="sc-7-ライブラリとして配布する場合">SC-7 ライブラリとして配布する場合</h3>
+<ul><li>スコアホルダー名の接頭部の先頭にライブラリ名を含める</li><li>オブジェクト名の先頭にライブラリ名を含める（例：<code>re_util.tmp</code>、<code>re_util.const</code>）</li><li><code>tmp</code>・<code>const</code> もライブラリごとに用意し、ほかのデータパックと共有しない</li><li>ほかのデータパックのオブジェクトやスコアホルダーを書き換えない</li><li>reset はオブジェクトを指定して行う</li><li>アンインストール用の関数を用意し、作成したオブジェクトをすべて削除する</li></ul>
+<h2 id="nc-naming-case">NC-Naming Case</h2>
+<p>変数などの命名規則について</p>
+<h3 id="nc-1-lowercamelcase">NC-1 lowerCamelCase</h3>
+<ul><li>lowerCamelCaseに含まれる数字は直前の単語に含め、次の単語は大文字から始める</li><li>数字から始まる名前は付けない</li><li>略語も1つの単語として扱う（例：<code>playerHp</code>、<code>uuidLow</code>）</li></ul>
+<h3 id="nc-2-upper_snake_case">NC-2 UPPER_SNAKE_CASE</h3>
+<ul><li>すべて大文字で書き、単語は <code>_</code> で区切る</li><li>数字から始まる名前は付けない（数値の定数を除く、<a href="#sc-3">SC-3</a>）</li><li>数字は直前の単語に含める（例：<code>VEC3_SCALE</code>）</li></ul>
+<h3 id="nc-3-snake_case">NC-3 snake_case</h3>
+<ul><li>すべて小文字で書き、単語は <code>_</code> で区切る</li><li>数字から始まる名前は付けない</li><li>数字は直前の単語に含める（例：<code>vec3_util</code>）</li><li><code>-</code> と <code>.</code> は使用しない</li></ul>
+</div>
