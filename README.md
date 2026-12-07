@@ -6,6 +6,9 @@
 
 更新日:2026/12/7
 
+- GitHub：[https://github.com/RefateEngine/RDSG](https://github.com/RefateEngine/RDSG)
+- AIに読み込ませる場合は、次のURLを渡してください（本文のMarkdown）：[https://raw.githubusercontent.com/RefateEngine/RDSG/main/README.md](https://raw.githubusercontent.com/RefateEngine/RDSG/main/README.md)
+
 ## RDSGとは
 
 マインクラフトデータパックには他のプログラミング言語と比較して、不足している機能が多く、大規模プロジェクトにおいて可読性や保守性を高く保つためにはユーザー自身が決まりを作ってコーディングする必要があります。

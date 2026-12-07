@@ -30,7 +30,7 @@ def inline(t):
         if p.startswith('`'): out+=f'<code{at("code")}>{html.escape(p[1:-1])}</code>'
         else:
             e=html.escape(p)
-            e=re.sub(r'\[([^\]]+)\]\((#[^)]+)\)',lambda m:f'<a href="{m.group(2)}"{at("a")}>{m.group(1)}</a>',e)
+            e=re.sub(r'\[([^\]]+)\]\(((?:#|https://)[^)]+)\)',lambda m:f'<a href="{m.group(2)}"{at("a")}>{m.group(1)}</a>',e)
             out+=e
     return out
 lines=src.split('\n'); i=0; o=[]
@@ -71,7 +71,7 @@ css='''<style>
 .rdsg code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:#eff1f3;padding:.1em .35em;border-radius:4px}
 .rdsg pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;line-height:1.5;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:12px 16px;overflow-x:auto;margin:.8em 0}
 .rdsg pre code{background:none;padding:0;font-size:1em}
-.rdsg a{color:#0969da;text-decoration:underline}
+.rdsg a{color:#0969da;text-decoration:underline;overflow-wrap:anywhere}
 .rdsg .rdsg-note{margin:1em 0;padding:.6em 1em;border-left:4px solid #0969da;background:#f0f6ff;border-radius:0 6px 6px 0}
 .rdsg .rdsg-note p{margin:0}
 .rdsg .rdsg-note .rdsg-note-title{font-weight:bold;color:#0969da;margin-bottom:.2em}
