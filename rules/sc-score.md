@@ -25,9 +25,20 @@
 
 ## SC-4
 
-- ローカル変数、ローカル定数は必要無くなり次第resetを行う
-- 関数の途中でreturn等で処理を中断する場合wrapper関数で囲みresetを行う。
-- それらができない場合関数の冒頭でresetまたは初期値の代入を行う。
+- ローカル変数、ローカル定数は原則resetしない
+- ローカル変数、ローカル定数は以前の値が残っていることを前提に読まず、関数の冒頭で初期値の代入を行う
+- resetはアンインストールなど一回きりの処理に限って行う
+- 関数で使用するローカル変数、ローカル定数は、その関数の冒頭にコメントでまとめて列挙する
+
+```mcfunction
+# local: #_calc_avg.total #_calc_avg.INDEX_COUNT
+scoreboard players set #_calc_avg.total tmp 0
+scoreboard players set #_calc_avg.INDEX_COUNT tmp 4
+```
+
+> [!NOTE]
+> ほかにスコアを持たないスコアホルダーをresetすると、スコアボードの表示状態に関係なく、全プレイヤーにパケットが送信されます。
+> 一方、表示されていないオブジェクトへの値の代入ではパケットは送信されません。
 
 ## SC-5
 
